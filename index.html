@@ -14,22 +14,46 @@ a{color:#111111}a:hover{color:#B0102A}
 </style>
 <style>
 html{scroll-behavior:smooth}
-@media (max-width:640px){nav>div{gap:14px 20px!important}#about>div,#brands>div,#looks>div,#contact>div,#services,#process,#top{padding-top:56px!important;padding-bottom:56px!important}#top{padding-top:24px!important}}
+section[id]{scroll-margin-top:72px}
+.site-header{position:sticky;top:0;z-index:50;background:#F4F1EC;border-bottom:1px solid #111111}
+.nav{max-width:1280px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Playfair Display',serif;font-weight:800;font-size:24px;letter-spacing:.04em;text-decoration:none;color:#111111}
+.logo span{font-style:italic;font-weight:400;color:#B0102A}
+.menu{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.menu a{text-decoration:none}
+.menu .cta{background:#111111;color:#F4F1EC;padding:13px 22px;min-height:44px;display:inline-flex;align-items:center}
+.menu .cta:hover{background:#B0102A;color:#FFFFFF}
+.burger{display:none;width:44px;height:44px;padding:10px;border:0;background:none;cursor:pointer;flex-direction:column;justify-content:center;gap:6px}
+.burger span{display:block;height:2px;width:24px;background:#111111;transition:transform .25s,opacity .2s}
+.site-header.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.site-header.open .burger span:nth-child(2){opacity:0}
+.site-header.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:900px){
+.nav{padding:12px 20px}
+.logo{font-size:21px}
+.burger{display:inline-flex}
+.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#F4F1EC;border-bottom:1px solid #111111;font-size:15px;max-height:calc(100vh - 70px);overflow-y:auto}
+.site-header.open .menu{display:flex}
+.menu a{padding:16px 0;border-bottom:1px solid #D6CEC2}
+.menu .cta{margin-top:20px;justify-content:center;border-bottom:0}
+}
+@media (max-width:640px){#about>div,#brands>div,#looks>div,#contact>div,#services,#process,#top{padding-top:56px!important;padding-bottom:56px!important}#top{padding-top:24px!important}}
 </style>
 </head>
 <body>
 <div style="background: #F4F1EC; color: #111111; font-family: 'Manrope', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
-<header style="border-bottom: 1px solid #111111">
-<nav aria-label="Основное меню" style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="font-family: 'Playfair Display', serif; font-weight: 800; font-size: 24px; letter-spacing: 0.04em; text-decoration: none; color: #111111">KARINA<span style="font-style: italic; font-weight: 400; color: #B0102A"> Karmazina</span></a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">
-<a href="#about" style="text-decoration: none">Обо мне</a>
-<a href="#services" style="text-decoration: none">Услуги</a>
-<a href="#brands" style="text-decoration: none">Для брендов</a>
-<a href="#looks" style="text-decoration: none">Кейсы</a>
-<a href="#process" style="text-decoration: none">Как я работаю</a>
-<a href="#contact" style="text-decoration: none; background: #111111; color: #F4F1EC; padding: 13px 22px; min-height: 44px; display: inline-flex; align-items: center">Записаться</a>
+<header class="site-header">
+<nav class="nav" aria-label="Основное меню">
+<a href="#top" class="logo">KARINA<span> Karmazina</span></a>
+<button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+<div class="menu" id="site-menu">
+<a href="#about">Обо мне</a>
+<a href="#services">Услуги</a>
+<a href="#brands">Для брендов</a>
+<a href="#looks">Кейсы</a>
+<a href="#process">Как я работаю</a>
+<a href="#contact" class="cta">Записаться</a>
 </div>
 </nav>
 </header>
@@ -187,5 +211,16 @@ html{scroll-behavior:smooth}
 </footer>
 
 </div>
+<script>
+(function(){
+var h=document.querySelector('.site-header'),b=h.querySelector('.burger');
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');}
+b.addEventListener('click',function(){set(!h.classList.contains('open'));});
+h.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+var mq=window.matchMedia('(min-width:901px)');
+if(mq.addEventListener)mq.addEventListener('change',function(e){if(e.matches)set(false);});
+})();
+</script>
 </body>
 </html>
